@@ -1,0 +1,74 @@
+{
+  "info": {
+    "_postman_id": "8fec1450-30b7-4dfb-a4ef-01d190056bc1",
+    "name": "Swagger_FakeRestAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49412151",
+    "_collection_link": "https://go.postman.co/collection/49412151-8fec1450-30b7-4dfb-a4ef-01d190056bc1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetRequest",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://fakerestapi.azurewebsites.net/api/v1/Activities",
+          "protocol": "https",
+          "host": [
+            "fakerestapi",
+            "azurewebsites",
+            "net"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "Activities"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "https://fakerestapi.azurewebsites.net/api/v1/Activities",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "text/plain; v=1.0"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json; v=1.0"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":0,\"title\":\"string\",\"dueDate\":\"2026-05-27T11:04:47.150Z\",\"completed\":true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://fakerestapi.azurewebsites.net/api/v1/Activities",
+          "protocol": "https",
+          "host": [
+            "fakerestapi",
+            "azurewebsites",
+            "net"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "Activities"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST \"https://fakerestapi.azurewebsites.net/api/v1/Activities\" -H  \"accept: text/plain; v=1.0\" -H  \"Content-Type: application/json; v=1.0\" -d \"{\\\"id\\\":0,\\\"title\\\":\\\"string\\\",\\\"dueDate\\\":\\\"2026-05-27T11:04:47.150Z\\\",\\\"completed\\\":true}\""
+      },
+      "response": []
+    }
+  ]
+}

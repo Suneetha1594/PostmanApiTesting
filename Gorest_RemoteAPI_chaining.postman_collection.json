@@ -1,0 +1,224 @@
+{
+  "info": {
+    "_postman_id": "98df3c56-148b-4d16-a5a0-8de6f04fa473",
+    "name": "Gorest_RemoteAPI_chaining",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49412151",
+    "_collection_link": "https://go.postman.co/collection/49412151-98df3c56-148b-4d16-a5a0-8de6f04fa473?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create new user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();\r",
+              "\r",
+              "pm.environment.set(\"userid\", jsonData.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var random =Math.random().toString(36).substring(2);\r",
+              "var useremail =\"kim\"+random+\"@gmail.com\";\r",
+              "var username =\"kim\"+random;\r",
+              "\r",
+              "pm.environment.set(\"Email_env\",useremail);\r",
+              "pm.environment.set(\"Username_env\", username);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"{{Username_env}}\",\r\n    \"gender\":\"female\",\r\n    \"email\":\"{{Email_env}}\",\r\n    \"status\":\"inactive\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_gorest}}/public/v2/users",
+          "host": [
+            "{{url_gorest}}"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user detail",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Test the values of json field\", ()=>{\r",
+              "    var jsonData = pm.response.json();\r",
+              "    pm.expect(jsonData.id).to.eql(pm.environment.get(\"userid\"));\r",
+              "    pm.expect(jsonData.email).to.eql(pm.environment.get(\"Email_env\"));\r",
+              "    pm.expect(jsonData.name).to.eql(pm.environment.get(\"Username_env\"));\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_gorest}}/public/v2/users/{{userid}}",
+          "host": [
+            "{{url_gorest}}"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "{{userid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update user detail",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var random =Math.random().toString(36).substring(2);\r",
+              "var useremail =\"kim\"+random+\"@gmail.com\";\r",
+              "var username =\"kim\"+random;\r",
+              "\r",
+              "pm.environment.set(\"Email_env\",useremail);\r",
+              "pm.environment.set(\"Username_env\", username);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n     \"name\":\"{{Username_env}}\",\r\n    \"gender\":\"female\",\r\n     \"email\":\"{{Email_env}}\",\r\n    \"status\":\"active\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_gorest}}/public/v2/users/{{userid}}",
+          "host": [
+            "{{url_gorest}}"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "{{userid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.environment.unset(\"userid\");\r",
+              "pm.environment.unset(\"Email_env\");\r",
+              "pm.environment.unset(\"Username_env\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url_gorest}}/public/v2/users/{{userid}}",
+          "host": [
+            "{{url_gorest}}"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "{{userid}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "78d7801549b99cddea77c41198734a196c8aa06ef64f991eec2a6bea588859c7",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}

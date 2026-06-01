@@ -1,0 +1,273 @@
+{
+  "info": {
+    "_postman_id": "c3e8aec5-99e5-4544-9003-4e3a2a793470",
+    "name": "Variables",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49412151",
+    "_collection_link": "https://go.postman.co/collection/49412151-c3e8aec5-99e5-4544-9003-4e3a2a793470?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetRequest_Variable_global",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{url_global}}/students/1",
+          "host": [
+            "{{url_global}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetRequest_Variable_at_collectionlevel",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{url_collection}}/students/1",
+          "host": [
+            "{{url_collection}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetRequest_Variable_Environment",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{url_ENV_QA}}/students/1",
+          "host": [
+            "{{url_ENV_QA}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetRequest_DEv_ENV_Variable",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{url_Dev_ENV}}/students/1",
+          "host": [
+            "{{url_Dev_ENV}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetRequest_Local_Variable",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "//local variables\r",
+              "\r",
+              "pm.variables.set(\"url_local\",\"http://localhost:3000\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{url_local}}/students/1",
+          "host": [
+            "{{url_local}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Request_Creating_Variables_atRuntime",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "\r",
+              "\r",
+              "//craeting local variables\r",
+              "\r",
+              "pm.variables.set(\"url_local\",\"http://localhost:3000\");\r",
+              "\r",
+              "//creating global variables\r",
+              "pm.globals.set(\"Studentid\",\"1\");\r",
+              "\r",
+              "//creating Environment variables\r",
+              "pm.environment.set(\"Dev_ENV_Studentid\",\"1\");\r",
+              "\r",
+              "//creating collection variables\r",
+              "pm.collectionVariables.set(\"collection_studentid\", \"1\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "console.log(pm.globals.get(\"Studentid\"));\r",
+              "console.log(pm.environment.get(\"Dev_ENV_Studentid\"));\r",
+              "console.log(pm.collectionVariables.get(\"collection_studentid\"));\r",
+              "console.log(pm.variables.get(\"url_local\"));\r",
+              "\r",
+              "//deleting global variables\r",
+              "pm.globals.unset(\"Studentid\");\r",
+              "\r",
+              "//deleting Environment variables\r",
+              "pm.environment.unset(\"Dev_ENV_Studentid\");\r",
+              "\r",
+              "//deleting collection variables\r",
+              "pm.collectionVariables.unset(\"collection_studentid\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{url_local}}/students/{{collection_studentid}}",
+          "host": [
+            "{{url_local}}"
+          ],
+          "path": [
+            "students",
+            "{{collection_studentid}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_collection",
+      "value": ""
+    }
+  ]
+}

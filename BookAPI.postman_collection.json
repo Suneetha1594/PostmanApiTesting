@@ -1,0 +1,351 @@
+{
+  "info": {
+    "_postman_id": "3e427f66-b851-4fcf-b1ca-64d6021d35c6",
+    "name": "BookAPI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49412151",
+    "_collection_link": "https://go.postman.co/collection/49412151-3e427f66-b851-4fcf-b1ca-64d6021d35c6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Create token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"clientName\":\"testUser_postman\",\"clientEmail\":\"testUser_postman_unique1234567@gmail.com\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_bookapi}}/api-clients/",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "api-clients",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetAllOrderDetails",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Visualization Script",
+              "// Visualization Script",
+              "const response = pm.response.json();",
+              "",
+              "const template = `",
+              "<style>",
+              "  body { font-family: sans-serif; padding: 16px; background: #f9f9f9; }",
+              "  h2 { color: #2c3e50; margin-bottom: 12px; }",
+              "  table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.1); border-radius: 6px; overflow: hidden; }",
+              "  th { background: #2c3e50; color: #fff; padding: 10px 14px; text-align: left; font-size: 13px; }",
+              "  td { padding: 9px 14px; font-size: 13px; color: #333; border-bottom: 1px solid #eee; }",
+              "  tr:nth-child(even) td { background: #f4f6f8; }",
+              "  tr:last-child td { border-bottom: none; }",
+              "  .error-box { background: #fdecea; border: 1px solid #f5c6cb; color: #721c24; padding: 14px 18px; border-radius: 6px; font-size: 14px; }",
+              "  .empty { color: #888; font-style: italic; padding: 12px; }",
+              "</style>",
+              "",
+              "{{#if isError}}",
+              "  <div class=\"error-box\"><strong>Error:</strong> {{errorMessage}}</div>",
+              "{{else}}",
+              "  <h2>Orders ({{count}})</h2>",
+              "  {{#if hasOrders}}",
+              "  <table>",
+              "    <thead>",
+              "      <tr><th>#</th><th>Order ID</th><th>Book ID</th><th>Customer Name</th><th>Quantity</th><th>Date</th></tr>",
+              "    </thead>",
+              "    <tbody>",
+              "      {{#each orders}}",
+              "      <tr>",
+              "        <td>{{index}}</td>",
+              "        <td style=\"font-family:monospace;font-size:11px;\">{{id}}</td>",
+              "        <td>{{bookId}}</td>",
+              "        <td>{{customerName}}</td>",
+              "        <td>{{quantity}}</td>",
+              "        <td>{{date}}</td>",
+              "      </tr>",
+              "      {{/each}}",
+              "    </tbody>",
+              "  </table>",
+              "  {{else}}",
+              "  <p class=\"empty\">No orders found.</p>",
+              "  {{/if}}",
+              "{{/if}}",
+              "`;",
+              "",
+              "if (Array.isArray(response)) {",
+              "  const orders = response.map((o, i) => ({",
+              "    index: i + 1,",
+              "    id: o.id,",
+              "    bookId: o.bookId,",
+              "    customerName: o.customerName,",
+              "    quantity: o.quantity,",
+              "    date: new Date(o.timestamp).toLocaleString()",
+              "  }));",
+              "  pm.visualizer.set(template, {",
+              "    isError: false,",
+              "    hasOrders: orders.length > 0,",
+              "    count: orders.length,",
+              "    orders: orders",
+              "  });",
+              "} else {",
+              "  pm.visualizer.set(template, {",
+              "    isError: true,",
+              "    errorMessage: response.error || JSON.stringify(response)",
+              "  });",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9c052a2ad0d3ab06c61ab4ef4eaa16a173db40c7a544e7a2ecfa2674b256d76a",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_bookapi}}/orders",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PlaceBookOrder",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();\r",
+              "pm.environment.set(\"custormer_orderId\",jsonData.orderId);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9c052a2ad0d3ab06c61ab4ef4eaa16a173db40c7a544e7a2ecfa2674b256d76a",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"bookId\": 1,\r\n    \"customerName\": \"Devisha\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_bookapi}}/orders",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBookStatus",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_bookapi}}/status",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetListOfBookDetails",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_bookapi}}/books",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "books"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetSingleBookDetail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_bookapi}}/books/1",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "books",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetSingleOderdetail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9c052a2ad0d3ab06c61ab4ef4eaa16a173db40c7a544e7a2ecfa2674b256d76a",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url_bookapi}}/orders/{{custormer_orderId}}",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "orders",
+            "{{custormer_orderId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateOrderDetails",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9c052a2ad0d3ab06c61ab4ef4eaa16a173db40c7a544e7a2ecfa2674b256d76a",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{   \r\n    \"customerName\": \"Sudhir\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_bookapi}}/orders/{{custormer_orderId}}",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "orders",
+            "{{custormer_orderId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteOrder",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.environment.unset(\"custormer_orderId\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "9c052a2ad0d3ab06c61ab4ef4eaa16a173db40c7a544e7a2ecfa2674b256d76a",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url_bookapi}}/orders/{{custormer_orderId}}",
+          "host": [
+            "{{url_bookapi}}"
+          ],
+          "path": [
+            "orders",
+            "{{custormer_orderId}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

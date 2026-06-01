@@ -1,0 +1,404 @@
+{
+  "info": {
+    "_postman_id": "b4b9bed1-6ccc-4814-9a5a-5f69651af34b",
+    "name": "Student API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49412151",
+    "_collection_link": "https://go.postman.co/collection/49412151-b4b9bed1-6ccc-4814-9a5a-5f69651af34b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get all student details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\",  () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code name has string \", () => {\r",
+              "\r",
+              "    pm.response.to.have.status(\"OK\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Cntent-type header is present\", () =>\r",
+              "{\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "}\r",
+              ");\r",
+              "\r",
+              "pm.test(\"content type is application/json\", () =>\r",
+              "{\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", () =>{\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.test(\"cookie 'language' is present\", ()=>\r",
+              "{\r",
+              "    pm.expect(pm.cookies.has('language')).to.not.be.true;\r",
+              "}\r",
+              ");\r",
+              "\r",
+              "pm.test(\"cookie 'language' value is 'English'\", () =>\r",
+              "{\r",
+              " pm.expect(pm.cookies.get('language')).to.eql('English');\r",
+              "});\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Single student detail",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//test the type of response\r",
+              "const jsonData = pm.response.json();\r",
+              "pm.test(\"test data type of the response\", ()=>\r",
+              "{\r",
+              "    pm.expect(jsonData).to.be.an(\"object\");\r",
+              "    pm.expect(jsonData.id).to.be.a(\"string\");\r",
+              "     pm.expect(jsonData.name).to.be.a(\"string\");\r",
+              "      pm.expect(jsonData.Course).to.be.an(\"Array\");\r",
+              "})\r",
+              "\r",
+              "//test array is empty or not\r",
+              "pm.test(\"test if array content is empty or not\", () =>\r",
+              "{\r",
+              "    pm.expect(jsonData.Course).to.include(\"Java\");\r",
+              "    pm.expect(jsonData.Course).to.have.members([\"selenium\", \"Java\"]);\r",
+              "});\r",
+              "\r",
+              "//validate json fields in response\r",
+              "pm.test(\"validate json fields in response Data validation\", () =>\r",
+              "{\r",
+              "    pm.expect(jsonData.id).to.be.eql(\"1\");\r",
+              "    pm.expect(jsonData.Course[0]).to.eql(\"Java\");\r",
+              "});\r",
+              "\r",
+              "//validate Json Schema\r",
+              "var schema = {\r",
+              " \r",
+              "  \"type\": \"object\",\r",
+              "  \"properties\": {\r",
+              "    \"id\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"name\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"Location\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"Phone\": {\r",
+              "      \"type\": \"string\"\r",
+              "    },\r",
+              "    \"Course\": {\r",
+              "      \"type\": \"array\",\r",
+              "      \"items\": [\r",
+              "        {\r",
+              "          \"type\": \"string\"\r",
+              "        },\r",
+              "        {\r",
+              "          \"type\": \"string\"\r",
+              "        }\r",
+              "      ]\r",
+              "    }\r",
+              "  },\r",
+              "  \"required\": [\r",
+              "    \"id\",\r",
+              "    \"name\",\r",
+              "    \"Location\",\r",
+              "    \"Phone\",\r",
+              "    \"Course\"\r",
+              "  ]\r",
+              "}\r",
+              "\r",
+              "\r",
+              "pm.test(\"validate json schema\", () =>{\r",
+              "    pm.response.to.have.jsonSchema(schema);\r",
+              "    //pm.expect(ajv.validate(schema, jsonData)).to.be.true;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create new student",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\",  () => {\r",
+              "    pm.response.to.have.status(201);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code name has string \", () => {\r",
+              "\r",
+              "    pm.response.to.have.status(\"Created\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Cntent-type header is present\", () =>\r",
+              "{\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "}\r",
+              ");\r",
+              "\r",
+              "pm.test(\"content type is application/json\", () =>\r",
+              "{\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", () =>{\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Rohit\",\r\n    \"Location\": \"DNK\",\r\n    \"Phone\": \"5678903421\",\r\n    \"Course\": [\r\n      \"Selenium\",\r\n      \"Java\"\r\n    ]\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update student detail",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\",  () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code name has string \", () => {\r",
+              "\r",
+              "    pm.response.to.have.status(\"OK\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Cntent-type header is present\", () =>\r",
+              "{\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "}\r",
+              ");\r",
+              "\r",
+              "pm.test(\"content type is application/json\", () =>\r",
+              "{\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", () =>{\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Sudhir\",\r\n        \"Location\": \"Germany\",\r\n        \"Phone\": \"5678903421\",\r\n        \"Course\": [\r\n            \"Java\",\r\n            \"Python\"\r\n        ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/6",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "6"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete student detail",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\",  () => {\r",
+              "    pm.response.to.have.status(200);\r",
+              "\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code name has string \", () => {\r",
+              "\r",
+              "    pm.response.to.have.status(\"OK\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Cntent-type header is present\", () =>\r",
+              "{\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "}\r",
+              ");\r",
+              "\r",
+              "pm.test(\"content type is application/json\", () =>\r",
+              "{\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.eql(\"application/json\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response time is less than 200ms\", () =>{\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/u52ODTKkbFU",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "students",
+            "u52ODTKkbFU"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
